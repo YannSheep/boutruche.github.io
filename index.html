@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playlist — Augmentation de salaire 13 mai 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 2.5rem; max-width: 580px; width: 100%; }
+h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+h1 span { color: #1DB954; }
+.sub { color: #666; font-size: 13px; margin-bottom: 2rem; }
+.info { background: #0d1a0d; border: 1px solid #1a3a1a; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; font-size: 13px; color: #4CAF50; line-height: 1.6; }
+.info strong { color: #1DB954; }
+label { display: block; font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+input { width: 100%; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 14px; outline: none; margin-bottom: 1.25rem; }
+input:focus { border-color: #1DB954; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #1DB954; color: #000; font-size: 15px; font-weight: 700; padding: 14px; border-radius: 50px; border: none; cursor: pointer; transition: all 0.2s; }
+.btn:hover { background: #1ed760; }
+.btn:disabled { background: #222; color: #555; cursor: not-allowed; }
+.log-box { margin-top: 1.5rem; background: #0d0d0d; border: 1px solid #1a1a1a; border-radius: 10px; padding: 1rem; max-height: 350px; overflow-y: auto; display: none; }
+.log-box.show { display: block; }
+.log-title { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+.log-line { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #161616; font-size: 13px; color: #bbb; }
+.log-line:last-child { border: none; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.ok { background: #1DB954; } .err { background: #e74c3c; } .pending { background: #f39c12; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+.bar-wrap { margin-top: 12px; background: #1a1a1a; border-radius: 50px; height: 5px; }
+.bar { height: 5px; background: #1DB954; border-radius: 50px; width: 0; transition: width .3s; }
+.result { margin-top: 12px; text-align: center; font-size: 13px; color: #888; }
+.result strong { color: #1DB954; font-size: 15px; }
+.open { display: none; margin-top: 12px; width: 100%; background: transparent; border: 1px solid #1DB954; color: #1DB954; font-size: 14px; font-weight: 600; padding: 12px; border-radius: 50px; cursor: pointer; transition: all .2s; }
+.open:hover { background: #1DB954; color: #000; }
+.redirect-info { background: #1a1400; border: 1px solid #3a3000; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; font-size: 13px; color: #f0c040; line-height: 1.7; }
+.redirect-info code { background: #2a2200; border-radius: 4px; padding: 2px 8px; font-size: 12px; color: #ffd700; display: inline-block; margin-top: 4px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎵 Playlist <span>Creator</span></h1>
+  <div class="sub">Augmentation de salaire — 13 mai 2026 · 35 titres</div>
+
+  <div class="info">
+    <strong>Client ID :</strong> bbdb6227b1474c568d9a7f316a528879<br>
+    <strong>Playlist :</strong> Augmentation de salaire - 13 mai 2026<br>
+    <strong>Titres :</strong> 35 morceaux prêts à être ajoutés
+  </div>
+
+  <div class="redirect-info" id="redirectInfo">
+    ⚠️ <strong>Redirect URI à configurer</strong><br>
+    Dans ton <a href="https://developer.spotify.com/dashboard" target="_blank" style="color:#ffd700;">Spotify Dashboard</a> → ton app → Settings → Redirect URIs, ajoute exactement cette URL :<br>
+    <code id="currentUrl"></code>
+  </div>
+
+  <label for="secret">Client Secret</label>
+  <input type="password" id="secret" placeholder="Colle ton Client Secret ici…" />
+
+  <button class="btn" id="btnAuth" onclick="doAuth()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+    Se connecter à Spotify
+  </button>
+
+  <div class="log-box" id="logBox">
+    <div class="log-title">Progression</div>
+    <div id="logs"></div>
+    <div class="bar-wrap"><div class="bar" id="bar"></div></div>
+    <div class="result" id="result"></div>
+    <button class="open" id="openBtn">🎵 Ouvrir dans Spotify</button>
+  </div>
+</div>
+
+<script>
+const CLIENT_ID = 'bbdb6227b1474c568d9a7f316a528879';
+
+const TRACKS = [
+  ['Sea, Sex and Sun', 'Serge Gainsbourg'],
+  ['Aquarius Let the Sunshine In', 'The 5th Dimension'],
+  ['I Had a Farm in Africa', 'John Barry'],
+  ['Banana Boat Song', 'Harry Belafonte'],
+  ['Amazing Grace', 'Royal Scots Dragoon Guards'],
+  ['Theme from A Summer Place', 'Percy Faith'],
+  ['Sirtaki', 'Mikis Theodorakis'],
+  ['Nosotros', 'Carlos Cuevas'],
+  ['California Dreamin', 'Sia'],
+  ['1492 Christophe Colomb', 'Vangelis'],
+  ['Nordavindens Klagesang', 'Vali'],
+  ['Ama', 'Mattin Lerissa'],
+  ['La Grande Marche', 'Khaled Mouzanar'],
+  ['Wililé', 'Fatoumata Diawara'],
+  ['Lotus Out of Water', 'Hong Ting'],
+  ['Voyage Voyage', 'Desireless'],
+  ['Peaceful Night In Gaza', 'Sary Hany'],
+  ['Dance of the Seven Sisters', 'Deya Dova'],
+  ['The Frozen World', 'Emilie Simon'],
+  ['Into the Fog', 'Christophe Gordon'],
+  ["One Summer's Day", 'Joe Hisaishi'],
+  ['Horn of Plenty', 'James Newton Howard'],
+  ['Le Soleil Se Lève', 'Baby Tatata'],
+  ['Here Comes the Sun', 'Nina Simone'],
+  ['Mr. Moustafa', 'Alexandre Desplat'],
+  ['Star', 'Françoise Hardy'],
+  ['Soleil Soleil', 'Pomme'],
+  ['Le Silence des Saisons', 'Quentin Dujardin'],
+  ['La Quête', 'Jacques Brel'],
+  ['The Balcony Scene', 'Craig Armstrong'],
+  ['La Carioca', 'Philippe Chany'],
+  ['Oye Como Va', 'Tito Puente'],
+  ['American Beauty', 'Thomas Newman'],
+  ['Les Sunlights des Tropiques', 'Gilbert Montagné'],
+  ['País Tropical', 'Jorge Ben Jor'],
+];
+
+// Affiche l'URL actuelle pour la Redirect URI
+const REDIRECT_URI = window.location.href.split('?')[0].split('#')[0];
+document.getElementById('currentUrl').textContent = REDIRECT_URI;
+
+function log(msg, type='ok') {
+  const d = document.createElement('div');
+  d.className = 'log-line';
+  d.innerHTML = `<div class="dot ${type}"></div><span>${msg}</span>`;
+  document.getElementById('logs').appendChild(d);
+  document.getElementById('logBox').scrollTop = 999;
+}
+
+function setBar(n, t) { document.getElementById('bar').style.width = (n/t*100)+'%'; }
+
+// PKCE helpers
+function rnd(n=64) {
+  const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
+  const a=new Uint8Array(n); crypto.getRandomValues(a);
+  return Array.from(a,b=>c[b%c.length]).join('');
+}
+async function challenge(v) {
+  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+  return btoa(String.fromCharCode(...new Uint8Array(d))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+async function doAuth() {
+  const secret = document.getElementById('secret').value.trim();
+  if (!secret) { alert('Entre ton Client Secret.'); return; }
+  sessionStorage.setItem('cs', secret);
+
+  const v = rnd();
+  const ch = await challenge(v);
+  sessionStorage.setItem('cv', v);
+
+  const url = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({
+    client_id: CLIENT_ID,
+    response_type: 'code',
+    redirect_uri: REDIRECT_URI,
+    scope: 'playlist-modify-private playlist-modify-public',
+    code_challenge_method: 'S256',
+    code_challenge: ch,
+    show_dialog: 'false'
+  });
+  window.location = url;
+}
+
+async function getToken(code) {
+  const r = await fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST',
+    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+    body: new URLSearchParams({
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: REDIRECT_URI,
+      client_id: CLIENT_ID,
+      client_secret: sessionStorage.getItem('cs') || '',
+      code_verifier: sessionStorage.getItem('cv') || ''
+    })
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error_description || j.error || 'Token error');
+  return j.access_token;
+}
+
+async function api(url, method='GET', body, token) {
+  const r = await fetch(url, {
+    method,
+    headers: {'Authorization':'Bearer '+token,'Content-Type':'application/json'},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (r.status===204) return {};
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error?.message || r.status);
+  return j;
+}
+
+async function search(title, artist, token) {
+  try {
+    let d = await api(`https://api.spotify.com/v1/search?q=${encodeURIComponent('track:'+title+' artist:'+artist)}&type=track&limit=1`, 'GET', null, token);
+    if (d.tracks?.items?.[0]) return d.tracks.items[0].uri;
+    d = await api(`https://api.spotify.com/v1/search?q=${encodeURIComponent(title+' '+artist)}&type=track&limit=1`, 'GET', null, token);
+    if (d.tracks?.items?.[0]) return d.tracks.items[0].uri;
+  } catch(e){}
+  return null;
+}
+
+async function run(token) {
+  document.getElementById('logBox').classList.add('show');
+  document.getElementById('btnAuth').disabled = true;
+  document.getElementById('redirectInfo').style.display = 'none';
+
+  log('Connexion au compte Spotify…', 'pending');
+  const me = await api('https://api.spotify.com/v1/me', 'GET', null, token);
+  log(`Connecté : ${me.display_name || me.id} ✓`);
+
+  log('Création de la playlist…', 'pending');
+  const pl = await api(`https://api.spotify.com/v1/users/${me.id}/playlists`, 'POST', {
+    name: 'Augmentation de salaire - 13 mai 2026',
+    description: 'Setlist générée via Claude · D-XIT',
+    public: false
+  }, token);
+  log(`Playlist "${pl.name}" créée ✓`);
+
+  const uris = [], missing = [];
+  for (let i=0; i<TRACKS.length; i++) {
+    const [title, artist] = TRACKS[i];
+    setBar(i+1, TRACKS.length);
+    const uri = await search(title, artist, token);
+    if (uri) { uris.push(uri); log(`✓ ${title} — ${artist}`); }
+    else { missing.push(title); log(`✗ Introuvable : ${title}`, 'err'); }
+    await new Promise(r=>setTimeout(r,180));
+  }
+
+  for (let i=0; i<uris.length; i+=100)
+    await api(`https://api.spotify.com/v1/playlists/${pl.id}/tracks`, 'POST', {uris:uris.slice(i,i+100)}, token);
+
+  setBar(TRACKS.length, TRACKS.length);
+  const found = TRACKS.length - missing.length;
+  document.getElementById('result').innerHTML = `<strong>${found} titres ajoutés</strong> sur ${TRACKS.length}${missing.length ? ` · ${missing.length} introuvable(s)` : ' 🎉'}`;
+  const ob = document.getElementById('openBtn');
+  ob.style.display = 'block';
+  ob.onclick = () => window.open(pl.external_urls.spotify, '_blank');
+}
+
+// Retour depuis Spotify
+window.addEventListener('load', async () => {
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code');
+  const err = p.get('error');
+  if (err) { document.getElementById('logBox').classList.add('show'); log('Autorisation refusée : '+err,'err'); return; }
+  if (code) {
+    history.replaceState({}, '', location.pathname);
+    document.getElementById('logBox').classList.add('show');
+    try {
+      log('Échange du code…', 'pending');
+      const token = await getToken(code);
+      log('Authentification réussie ✓');
+      await run(token);
+    } catch(e) { log('Erreur : '+e.message,'err'); }
+  }
+});
+</script>
+</body>
+</html>
